@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DraftMemoAI Privacy Policy - Wild Nomads</title>
+  <meta name="description" content="DraftMemoAI privacy policy covering writing content, AI autocomplete processing, anonymous identifiers, usage data, App Store purchases, diagnostics, and data deletion contact information." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #182033;
+      --muted: #5d6678;
+      --soft: #f5f7fb;
+      --line: #e4e9f2;
+      --white: #fff;
+      --blue: #2559d6;
+      --teal: #1a8a82;
+      --violet: #5b3da6;
+      --amber: #d98a24;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--soft);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px clamp(20px, 5vw, 56px);
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 850;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(37, 89, 214, 0.16);
+    }
+
+    .toplinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .hero {
+      padding: clamp(44px, 8vw, 78px) clamp(20px, 5vw, 56px) 70px;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.22), transparent 26%),
+        linear-gradient(135deg, rgba(37, 89, 214, 0.94), rgba(26, 138, 130, 0.9)),
+        #2559d6;
+      color: #fff;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: 28px;
+      align-items: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-inner > * { min-width: 0; }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.06;
+      letter-spacing: 0;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero p {
+      max-width: min(760px, 100%);
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.02rem;
+    }
+
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(24, 32, 51, 0.2);
+      object-fit: cover;
+    }
+
+    .content {
+      max-width: 920px;
+      margin: -42px auto 0;
+      padding: 0 clamp(20px, 5vw, 56px) 72px;
+    }
+
+    .policy-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(24, 32, 51, 0.12);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .notice {
+      padding: 22px 26px;
+      background: #f8fbff;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .notice strong { color: var(--ink); }
+
+    .policy-body {
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    section {
+      padding: 0 0 30px;
+      margin: 0 0 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.22rem;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 1.2em;
+      border-radius: 4px;
+      background: linear-gradient(var(--blue), var(--teal));
+      flex: 0 0 auto;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      overflow-wrap: break-word;
+    }
+
+    ul {
+      margin: 12px 0 0 1.2rem;
+      color: var(--muted);
+    }
+
+    li { margin: 8px 0; }
+
+    strong { color: var(--ink); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .summary-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #fbfcff;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .contact-box {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+      color: var(--muted);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-row strong {
+      min-width: 120px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px;
+      color: #8791a1;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--line);
+    }
+
+    footer .company {
+      margin-top: 6px;
+      color: #a1a9b7;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .content {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 9vw, 2.35rem);
+      }
+
+      .hero-icon {
+        width: 86px;
+        height: 86px;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="./assets/draftmemoai-icon.png" alt="DraftMemoAI app icon" />
+      <span>DraftMemoAI</span>
+    </a>
+    <nav class="toplinks" aria-label="Policy links">
+      <a href="/">Wild Nomads</a>
+      <a href="/draftmemoai-terms.html">Terms Of Use</a>
+      <a href="mailto:support_app@wildnomads.cn">Support</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>DraftMemoAI Privacy Policy</h1>
+        <p>Last updated: May 24, 2026. This policy explains how Beijing Huangyuan Youmin Technology Co., Ltd. (Wild Nomads) handles writing content, AI autocomplete context, anonymous identifiers, App Store purchases, usage data, diagnostics, support requests, and data deletion requests in DraftMemoAI.</p>
+      </div>
+      <img class="hero-icon" src="./assets/draftmemoai-icon.png" alt="" />
+    </div>
+  </div>
+
+  <main class="content">
+    <article class="policy-card">
+      <div class="notice">
+        <strong>Short version:</strong> DraftMemoAI uses only the data needed to provide local writing, AI autocomplete, App Store purchases, quota accounting, support, security, and maintenance. We do not sell personal information, and we do not use your writing content for third-party advertising tracking.
+      </div>
+
+      <div class="policy-body">
+        <section>
+          <h2>1. Scope And Service Provider</h2>
+          <p>This Privacy Policy applies to the DraftMemoAI iOS app, this website page, and related online services. The service provider is Beijing Huangyuan Youmin Technology Co., Ltd. / Wild Nomads.</p>
+          <p>DraftMemoAI is a separate product from WritelyAI. WritelyAI may have its own product page and privacy policy on the Wild Nomads website.</p>
+        </section>
+
+        <section>
+          <h2>2. Data We Process</h2>
+          <div class="summary-grid">
+            <div class="summary-item"><strong>User Content</strong>Project names, project summaries, chapters, notes, enabled project materials, text near the cursor, selected text, imported text, and related writing context you choose to create or use.</div>
+            <div class="summary-item"><strong>Identifiers</strong>Anonymous app user ID, app transaction ID when available, user billing token, transaction-related identifiers, and device/app state needed to provide quota and restore behavior.</div>
+            <div class="summary-item"><strong>Purchases</strong>Apple in-app purchase product ID, transaction ID, signed transaction information, subscription status, quota, restore status, and server validation results.</div>
+            <div class="summary-item"><strong>Usage Data</strong>AI request events, quota consumption, purchase restore, balance refresh, feature entry points, error states, and service operation records.</div>
+            <div class="summary-item"><strong>Diagnostics</strong>App version, platform, language, request timing, service error state, and similar diagnostic fields needed to troubleshoot the app and online services.</div>
+            <div class="summary-item"><strong>Support Information</strong>Email address and message content only if you contact support or send feedback by email.</div>
+          </div>
+        </section>
+
+        <section>
+          <h2>3. Local Writing Data</h2>
+          <p>DraftMemoAI lets you create writing projects, chapters, notes, outlines, and project background material. Some writing content is stored locally on your device so the app can save drafts, organize projects, and restore your writing state.</p>
+          <p>Please do not submit content you are not authorized to process, account passwords, payment card numbers, or other highly sensitive information to DraftMemoAI.</p>
+        </section>
+
+        <section>
+          <h2>4. AI Autocomplete Processing</h2>
+          <p>When you use AI completion, DraftMemoAI may send the current project name, project summary, enabled project materials, chapter structure, text near the cursor, and a small amount of related project content to the completion service. This context is used to produce the writing suggestion you requested.</p>
+          <p>AI requests are used to complete writing tasks you initiate, account for usage quota, troubleshoot service issues, and maintain service quality. We do not use your writing content for third-party advertising tracking, and we do not sell your writing content.</p>
+        </section>
+
+        <section>
+          <h2>5. App Store Privacy Label Alignment</h2>
+          <p>DraftMemoAI's App Store privacy labels may include User Content, Usage Data, Identifiers, Purchases, and Diagnostics. These categories correspond to writing content, product interaction, anonymous user or transaction identifiers, purchase history, and service diagnostic data.</p>
+          <p>Some data may be linked to your app installation, anonymous user ID, Apple app transaction ID, or purchase state so that we can provide AI quota, validate purchases, restore eligible purchases, prevent duplicate grants, handle support requests, and maintain service security.</p>
+        </section>
+
+        <section>
+          <h2>6. Subscriptions, Traffic Packs, And App Store IAP</h2>
+          <p>DraftMemoAI may offer free AI traffic quota, an optional auto-renewable subscription, and optional one-time AI traffic packs as digital services. Purchases are completed through Apple App Store / In-App Purchase. Apple processes your payment method, billing, tax, refund, and family sharing flows according to Apple's policies.</p>
+          <p>To activate entitlements, validate transactions, prevent duplicate grants, restore eligible purchases, and handle support requests, we process the product ID, transaction ID, receipt or signed transaction information, subscription status, quota, and related server validation results returned by Apple. Deleting local app data does not cancel an App Store subscription. You still need to manage cancellation through your Apple ID subscription settings.</p>
+        </section>
+
+        <section>
+          <h2>7. Camera And Text Scanning</h2>
+          <p>DraftMemoAI may request camera permission only when you choose a scanning or capture feature. The camera is used to scan text into your writing. You can deny or revoke camera permission in system settings. If permission is turned off, camera-based scanning features may not work.</p>
+        </section>
+
+        <section>
+          <h2>8. Usage Data, Diagnostics, Feedback, And Support</h2>
+          <p>To keep the service available, quota accurate, and AI requests diagnosable, we may record necessary product interaction data such as AI requests, quota consumption, balance refresh, purchase attempts, purchase restore, feature entry points, error states, and service response state.</p>
+          <p>If you contact support, your message may include the email address and text you provide, plus diagnostic details you choose to share. Please do not include account credentials, full sensitive manuscripts, payment card numbers, or unauthorized material in support messages.</p>
+        </section>
+
+        <section>
+          <h2>9. Third-Party Services</h2>
+          <p>To provide DraftMemoAI features, we may use third-party services such as Apple App Store / In-App Purchase, Apple system services, model services, cloud servers, server hosting, and support email. These providers process data only as needed to provide their respective services.</p>
+          <p>DraftMemoAI does not integrate third-party advertising SDKs, and we do not sell your personal information.</p>
+        </section>
+
+        <section>
+          <h2>10. Data Retention And Deletion</h2>
+          <p>You can delete local projects and local app data on your device. Server-side quota, transaction, support, diagnostic, and security records are retained only for as long as needed to provide the service, handle support requests, maintain security, prevent fraud, keep transaction records, or meet legal compliance requirements.</p>
+          <p>You may contact us using the email address below if you need help with a data deletion request. We may need enough information to verify the relationship between the requester and the relevant app installation, transaction, or support record.</p>
+          <p>Deleting DraftMemoAI data does not automatically cancel an active App Store subscription. Subscription cancellation and refunds are managed through your Apple ID subscription settings. Data that must be retained for transactions, invoices, fraud prevention, security audit, or legal requirements may be retained within the necessary scope.</p>
+        </section>
+
+        <section>
+          <h2>11. Children's Privacy</h2>
+          <p>DraftMemoAI is intended for general writing users and is not directed primarily to children. If you are a minor, please use the app with the consent and guidance of a parent or guardian. If a guardian believes that a minor has provided personal information to us, the guardian may contact us using the email address below to request deletion.</p>
+        </section>
+
+        <section>
+          <h2>12. Policy Changes</h2>
+          <p>We may update this policy because of feature changes, service provider changes, legal requirements, or App Store review requirements. Material changes will be communicated through this page or an appropriate in-app notice. Continuing to use DraftMemoAI means you understand the updated policy.</p>
+        </section>
+
+        <section>
+          <h2>13. Contact Us And Data Deletion Requests</h2>
+          <p>If you have privacy questions or requests related to data deletion, subscription entitlements, support data, or diagnostics, contact us by email. To protect security, please provide enough information for us to verify the request. Do not send passwords or payment card numbers.</p>
+          <div class="contact-box">
+            <div class="contact-row">
+              <strong>Privacy And Deletion</strong>
+              <a href="mailto:support@wildnomads.cn?subject=DraftMemoAI%20Data%20Deletion%20Request">support@wildnomads.cn</a>
+            </div>
+            <div class="contact-row">
+              <strong>Product Support</strong>
+              <a href="mailto:support_app@wildnomads.cn">support_app@wildnomads.cn</a>
+            </div>
+            <div class="contact-row">
+              <strong>Privacy Policy URL</strong>
+              <a href="https://www.wildnomads.cn/draftmemoai-privacy.html">https://www.wildnomads.cn/draftmemoai-privacy.html</a>
+            </div>
+            <div class="contact-row">
+              <strong>Terms Of Use</strong>
+              <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <a href="/">Back To Wild Nomads</a>
+    &nbsp;-&nbsp;
+    <a href="/draftmemoai-terms.html">DraftMemoAI Terms</a>
+    &nbsp;-&nbsp;
+    &copy; 2026 Wild Nomads - DraftMemoAI
+    <div class="company">Beijing Huangyuan Youmin Technology Co., Ltd.</div>
+  </footer>
+</body>
+</html>

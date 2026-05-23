@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DraftMemoAI Terms Of Use - Wild Nomads</title>
+  <meta name="description" content="DraftMemoAI terms of use and subscription information. DraftMemoAI uses Apple's standard EULA for the iOS app." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #182033;
+      --muted: #5d6678;
+      --soft: #f5f7fb;
+      --line: #e4e9f2;
+      --white: #fff;
+      --blue: #2559d6;
+      --teal: #1a8a82;
+      --amber: #d98a24;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--soft);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px clamp(20px, 5vw, 56px);
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 850;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(37, 89, 214, 0.16);
+    }
+
+    .toplinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .hero {
+      padding: clamp(44px, 8vw, 78px) clamp(20px, 5vw, 56px) 70px;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.22), transparent 26%),
+        linear-gradient(135deg, rgba(37, 89, 214, 0.94), rgba(26, 138, 130, 0.9)),
+        #2559d6;
+      color: #fff;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: 28px;
+      align-items: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero-inner > * { min-width: 0; }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.06;
+      letter-spacing: 0;
+      margin-bottom: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .hero p {
+      max-width: min(760px, 100%);
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.02rem;
+    }
+
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(24, 32, 51, 0.2);
+      object-fit: cover;
+    }
+
+    .content {
+      max-width: 920px;
+      margin: -42px auto 0;
+      padding: 0 clamp(20px, 5vw, 56px) 72px;
+    }
+
+    .terms-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(24, 32, 51, 0.12);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .notice {
+      padding: 22px 26px;
+      background: #f8fbff;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .terms-body {
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    section {
+      padding: 0 0 30px;
+      margin: 0 0 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    section:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.22rem;
+      line-height: 1.35;
+      margin-bottom: 12px;
+      letter-spacing: 0;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 1.2em;
+      border-radius: 4px;
+      background: linear-gradient(var(--blue), var(--teal));
+      flex: 0 0 auto;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      overflow-wrap: break-word;
+    }
+
+    ul {
+      margin: 12px 0 0 1.2rem;
+      color: var(--muted);
+    }
+
+    li { margin: 8px 0; }
+
+    strong { color: var(--ink); }
+
+    .link-card {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcff;
+      color: var(--muted);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px;
+      color: #8791a1;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--line);
+    }
+
+    footer .company {
+      margin-top: 6px;
+      color: #a1a9b7;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .content {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 9vw, 2.35rem);
+      }
+
+      .hero-icon {
+        width: 86px;
+        height: 86px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="./assets/draftmemoai-icon.png" alt="DraftMemoAI app icon" />
+      <span>DraftMemoAI</span>
+    </a>
+    <nav class="toplinks" aria-label="Policy links">
+      <a href="/">Wild Nomads</a>
+      <a href="/draftmemoai-privacy.html">Privacy Policy</a>
+      <a href="mailto:support_app@wildnomads.cn">Support</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <h1>DraftMemoAI Terms Of Use</h1>
+        <p>Last updated: May 24, 2026. DraftMemoAI is distributed through the Apple App Store and uses Apple's standard End User License Agreement for the iOS app.</p>
+      </div>
+      <img class="hero-icon" src="./assets/draftmemoai-icon.png" alt="" />
+    </div>
+  </div>
+
+  <main class="content">
+    <article class="terms-card">
+      <div class="notice">
+        For App Store review and user clarity, this page summarizes DraftMemoAI's purchase model and points to the Apple standard EULA that governs the iOS app.
+      </div>
+
+      <div class="terms-body">
+        <section>
+          <h2>1. End User License Agreement</h2>
+          <p>DraftMemoAI uses Apple's standard End User License Agreement (EULA) for apps distributed through the Apple App Store, unless a separate custom agreement is provided in App Store Connect.</p>
+          <div class="link-card">
+            <strong>Apple Standard EULA</strong>
+            <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>
+          </div>
+        </section>
+
+        <section>
+          <h2>2. Free Quota And Optional Paid Purchases</h2>
+          <p>DraftMemoAI is free to download and includes a one-time free AI traffic quota. AI Autocomplete can be used with the included free quota.</p>
+          <p>Optional paid in-app purchases may be available:</p>
+          <ul>
+            <li><strong>DraftMemoAI Pro Monthly</strong> is an auto-renewable subscription that adds monthly AI traffic for AI completion.</li>
+            <li><strong>AI Traffic Packs</strong> are separate one-time in-app purchases for additional AI traffic.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Subscription Renewal And Cancellation</h2>
+          <p>Auto-renewable subscriptions are billed through your Apple ID and renew automatically unless canceled. You can manage or cancel subscriptions in your Apple ID subscription settings. Apple handles billing, tax, refund, and cancellation flows according to Apple's policies.</p>
+        </section>
+
+        <section>
+          <h2>4. AI Usage And Availability</h2>
+          <p>AI completion depends on available quota, App Store purchase state, network connectivity, server availability, and model service availability. DraftMemoAI may update quota rules, product availability, and service behavior as needed to operate the app and comply with platform requirements.</p>
+        </section>
+
+        <section>
+          <h2>5. Privacy</h2>
+          <p>DraftMemoAI's privacy practices are described in the DraftMemoAI Privacy Policy.</p>
+          <div class="link-card">
+            <strong>DraftMemoAI Privacy Policy</strong>
+            <a href="https://www.wildnomads.cn/draftmemoai-privacy.html">https://www.wildnomads.cn/draftmemoai-privacy.html</a>
+          </div>
+        </section>
+
+        <section>
+          <h2>6. Contact</h2>
+          <p>For product support, privacy questions, or data deletion requests related to DraftMemoAI, contact Wild Nomads by email.</p>
+          <div class="link-card">
+            <strong>Product Support</strong>
+            <a href="mailto:support_app@wildnomads.cn">support_app@wildnomads.cn</a>
+            <strong>Privacy And Deletion</strong>
+            <a href="mailto:support@wildnomads.cn?subject=DraftMemoAI%20Data%20Deletion%20Request">support@wildnomads.cn</a>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <a href="/">Back To Wild Nomads</a>
+    &nbsp;-&nbsp;
+    <a href="/draftmemoai-privacy.html">DraftMemoAI Privacy</a>
+    &nbsp;-&nbsp;
+    &copy; 2026 Wild Nomads - DraftMemoAI
+    <div class="company">Beijing Huangyuan Youmin Technology Co., Ltd.</div>
+  </footer>
+</body>
+</html>
