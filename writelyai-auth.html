@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>WritelyAI Account</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .auth-action-view {
+      min-height: 100vh;
+      padding: 32px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 12% 12%, rgba(26, 138, 130, 0.16), transparent 34%),
+        radial-gradient(circle at 84% 0%, rgba(37, 89, 214, 0.15), transparent 32%),
+        #f5f7fb;
+    }
+
+    .auth-action-view[hidden],
+    .auth-action-form[hidden] { display: none; }
+
+    .auth-action-card {
+      width: min(100%, 460px);
+      background: #fff;
+      border: 1px solid #e4e9f2;
+      border-radius: 22px;
+      padding: 34px 30px 30px;
+      box-shadow: 0 24px 70px rgba(24, 32, 51, 0.14);
+    }
+
+    .auth-action-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eef6f5;
+      color: #0f766e;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .auth-action-card h1 {
+      font-size: clamp(1.7rem, 6vw, 2.3rem);
+      line-height: 1.16;
+      color: #182033;
+      margin-bottom: 10px;
+    }
+
+    .auth-action-card p {
+      color: #5d6678;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    .auth-action-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .auth-action-form label {
+      color: #4b5563;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .auth-action-form input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d9e0ea;
+      border-radius: 12px;
+      background: #fbfcfd;
+      color: #182033;
+      font: inherit;
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .auth-action-form input:focus {
+      border-color: #1a8a82;
+      box-shadow: 0 0 0 4px rgba(26, 138, 130, 0.13);
+    }
+
+    .auth-action-submit,
+    .auth-action-link {
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s, opacity 0.18s, box-shadow 0.18s;
+    }
+
+    .auth-action-submit {
+      margin-top: 8px;
+      padding: 13px 18px;
+      color: #fff;
+      background: linear-gradient(135deg, #2559d6, #1a8a82);
+      box-shadow: 0 14px 28px rgba(26, 138, 130, 0.22);
+    }
+
+    .auth-action-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px rgba(26, 138, 130, 0.26);
+    }
+
+    .auth-action-submit:disabled {
+      opacity: 0.68;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .auth-action-message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      background: #eef6f5;
+      color: #0f766e;
+    }
+
+    .auth-action-message.is-visible { display: block; }
+    .auth-action-message.is-error {
+      background: #fff1f1;
+      color: #b42318;
+    }
+
+    .auth-action-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    .auth-action-link {
+      padding: 0;
+      color: #0f766e;
+      background: transparent;
+      text-decoration: none;
+    }
+
+    .auth-action-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main id="auth-action-view" class="auth-action-view" hidden>
+    <section class="auth-action-card" aria-labelledby="auth-action-title">
+      <span class="auth-action-badge">WritelyAI</span>
+      <h1 id="auth-action-title">Reset Password</h1>
+      <p id="auth-action-description">Enter a new password. After it is updated, you can return to the app and sign in again.</p>
+
+      <form id="auth-action-form" class="auth-action-form" hidden>
+        <label for="auth-action-password">New Password</label>
+        <input id="auth-action-password" type="password" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" />
+        <button id="auth-action-submit" class="auth-action-submit" type="submit">Reset Password</button>
+      </form>
+
+      <div id="auth-action-message" class="auth-action-message" role="status"></div>
+
+      <div class="auth-action-footer">
+        <a class="auth-action-link" href="/">Back To Website</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var API_BASE_URL = "https://api.wildnomads.cn";
+      var params = new URLSearchParams(window.location.search);
+      var action = params.get("action");
+      var token = (params.get("token") || "").trim();
+
+      if (action !== "reset-password" && action !== "verify-email") {
+        window.location.replace("/");
+        return;
+      }
+
+      var view = document.getElementById("auth-action-view");
+      var title = document.getElementById("auth-action-title");
+      var description = document.getElementById("auth-action-description");
+      var form = document.getElementById("auth-action-form");
+      var passwordInput = document.getElementById("auth-action-password");
+      var submitButton = document.getElementById("auth-action-submit");
+      var messageBox = document.getElementById("auth-action-message");
+
+      function setMessage(message, isError) {
+        messageBox.textContent = message;
+        messageBox.className = "auth-action-message is-visible" + (isError ? " is-error" : "");
+      }
+
+      function setLoading(isLoading) {
+        submitButton.disabled = isLoading;
+        passwordInput.disabled = isLoading;
+        submitButton.textContent = isLoading ? "Submitting..." : "Reset Password";
+      }
+
+      view.hidden = false;
+
+      if (!token) {
+        title.textContent = action === "verify-email" ? "Verify Email" : "Reset Password";
+        description.textContent = "This link is missing a token. Please return to the app and start again.";
+        setMessage("The link is incomplete and cannot be processed.", true);
+        return;
+      }
+
+      if (action === "verify-email") {
+        title.textContent = "Verify Email";
+        description.textContent = "We are verifying your email. After verification, you can return to the app.";
+
+        fetch(API_BASE_URL + "/auth/verify-email?token=" + encodeURIComponent(token))
+          .then(function (response) {
+            return response.json().catch(function () { return null; }).then(function (data) {
+              if (!response.ok) {
+                var error = data && data.error && (data.error.message || data.error);
+                throw new Error(error || "Email verification failed. Please try again later.");
+              }
+              setMessage("Email verified. You can now return to the app.", false);
+            });
+          })
+          .catch(function (error) {
+            setMessage(error && error.message ? error.message : "Email verification failed. Please check your connection and try again.", true);
+          });
+        return;
+      }
+
+      form.hidden = false;
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var password = passwordInput.value;
+        if (password.length < 6) {
+          setMessage("The new password must be at least 6 characters.", true);
+          return;
+        }
+
+        setLoading(true);
+        fetch(API_BASE_URL + "/auth/reset-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token, new_password: password })
+        })
+          .then(function (response) {
+            return response.json().catch(function () { return null; }).then(function (data) {
+              if (!response.ok) {
+                var error = data && data.error && (data.error.message || data.error);
+                throw new Error(error || "Password reset failed. Please try again later.");
+              }
+              passwordInput.value = "";
+              form.hidden = true;
+              setMessage("Password reset successfully. You can now return to the app and sign in.", false);
+            });
+          })
+          .catch(function (error) {
+            setMessage(error && error.message ? error.message : "Password reset failed. Please check your connection and try again.", true);
+          })
+          .finally(function () {
+            setLoading(false);
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
