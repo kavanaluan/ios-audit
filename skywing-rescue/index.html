@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Skywing Rescue</title>
+  <meta name="description" content="Take off from the carrier, follow the smoke and bring five missing pilots home. Play in your browser on desktop or mobile.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.wildnomads.cn/skywing-rescue/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wild Nomads Games">
+  <meta property="og:title" content="Skywing Rescue">
+  <meta property="og:description" content="Take off from the carrier, follow the smoke and bring five missing pilots home. Play in your browser on desktop or mobile.">
+  <meta property="og:url" content="https://www.wildnomads.cn/skywing-rescue/">
+  <meta property="og:image" content="https://www.wildnomads.cn/skywing-rescue/cover.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="index.js" as="script">
+  <link rel="preload" href="application.js" as="script">
+  <link rel="preload" href="cocos-js/cc.js" as="script">
+  <link rel="preload" href="cocos-js/virtual_cc-C6aOtQS_.js" as="script">
+  <link rel="preload" href="assets/main/index.js" as="script" crossorigin="anonymous">
+  <script>
+    window.flightPack = fetch('./flight-99cd9886edab.bin').then(response => {
+      if (!response.ok) throw new Error('Flight assets unavailable')
+      return response.blob()
+    }).catch(() => null)
+  </script>
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#173553">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #skywing-loading {
+      position:fixed; inset:0; z-index:1; display:grid; place-content:center; justify-items:center;
+      background:radial-gradient(ellipse at center, #225877 0%, #102e4a 66%, #0a2035);
+      color:#ffe176; pointer-events:auto;
+    }
+    #skywing-loading img { width:min(66vw, 460px, 89vh); image-rendering:pixelated }
+    #skywing-loading svg { width:min(56vw, 360px, 76vh); margin-top:clamp(12px,4vh,36px); overflow:visible }
+    @media (prefers-reduced-motion: no-preference) {
+      #skywing-loading .wind { animation:wind .65s steps(5) infinite }
+      #skywing-loading .jet { animation:fly 2s steps(48) infinite alternate }
+    }
+    @keyframes wind { to { stroke-dashoffset:-10 } }
+    @keyframes fly { from { transform:translateX(-58px) } to { transform:translateX(58px) } }
+  </style>
+  <script src="host.js"></script>
+</head>
+<body>
+  <div id="skywing-loading" role="status" aria-label="Loading Skywing Rescue">
+    <img src="./wordmark.svg" alt="Skywing Rescue">
+    <svg viewBox="0 0 160 20" aria-hidden="true" shape-rendering="crispEdges">
+      <path class="wind" d="M2 10h156" stroke="#64a8bd" stroke-dasharray="6 4"/>
+      <path fill="#a6f1e5" d="M0 8h4v4H0zm156 0h4v4h-4z"/>
+      <g class="jet">
+        <path fill="#153954" d="M68 7h24v6H68z"/>
+        <path fill="currentColor" d="M70 5h3l3 3h4l-4-6h3l6 6h3l3 2-3 2h-3l-6 6h-3l4-6h-4l-3 3h-3l2-5z"/>
+        <path stroke="#fffcdd" d="M76 10h12"/>
+      </g>
+    </svg>
+  </div>
+  <div id="GameDiv" cc_exact_fit_screen="true">
+    <div id="Cocos3dGameContainer">
+      <canvas id="GameCanvas" tabindex="0" aria-label="Skywing Rescue · Bell Valley" oncontextmenu="event.preventDefault()"></canvas>
+    </div>
+  </div>
+  
+
+<!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.js" charset="utf-8"> </script>
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    System.import('./index.js').catch(function(err) { console.error(err); })
+</script>
+
+</body>
+</html>
