@@ -18,111 +18,187 @@
       location.replace(destination.href);
     })();
   </script>
-  <meta name="theme-color" content="#faf6ed">
-  <meta name="description" content="头发越少码越快游戏工作室隶属北京荒原游民科技有限公司。三五好友，专做小游戏。">
+  <meta name="theme-color" content="#fffbef">
+  <title>荒原游民 Wild Nomads｜独立游戏工作室</title>
+  <meta name="description" content="三五好友，专做小游戏。来荒原游民玩 Skywing Rescue 和 Don't Sit Next to Me!，手机、电脑打开浏览器就能试玩。">
   <link rel="canonical" href="https://www.wildnomads.cn/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="头发越少码越快游戏工作室｜荒原游民">
-  <meta property="og:description" content="北京荒原游民科技有限公司旗下游戏工作室。三五好友，专做小游戏。">
+  <meta property="og:title" content="荒原游民 Wild Nomads｜独立游戏工作室">
+  <meta property="og:description" content="从航母起飞，或给小怪兽换个座位。挑一款小游戏，开一局吧！">
   <meta property="og:url" content="https://www.wildnomads.cn/">
-  <meta property="og:image" content="https://www.wildnomads.cn/studio-assets/logo.webp">
-  <meta property="og:image:alt" content="头发越少码越快游戏工作室标志">
-  <link rel="icon" href="./studio-assets/favicon.png" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="./studio-assets/site.css">
-  <title>头发越少码越快游戏工作室｜北京荒原游民科技有限公司</title>
+  <meta property="og:image" content="https://www.wildnomads.cn/studio-assets/share.jpg">
+  <meta property="og:image:alt" content="荒原游民的像素房车营地">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./studio-assets/campfire.svg" type="image/svg+xml">
+  <link rel="preload" href="./studio-assets/nomads-sc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./studio-assets/site.css?v=camp1">
+  <script src="./studio-assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳到正文</a>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+        <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+      </g>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+      </g>
+    </symbol>
+    <symbol id="play" viewBox="0 0 14 16"><path fill="currentColor" d="M1 0h2v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H1z"/></symbol>
+    <symbol id="star" viewBox="0 0 16 16">
+      <path fill="#182338" d="M7 0h2v4h2v2h2v1h3v2h-3v1h-2v2H9v4H7v-4H5v-2H3V9H0V7h3V6h2V4h2z"/>
+      <path fill="#ffd34f" d="M7 4h2v2h1v1h2v2h-2v1H9v2H7v-2H6V9H4V7h2V6h1z"/>
+    </symbol>
+    <symbol id="controller" viewBox="0 0 32 22">
+      <path fill="#182338" d="M6 0h20v2h3v4h1v4h1v4h1v6h-2v2h-6v-2h-2v-2h-2v-2h-8v2h-2v2H8v2H2v-2H0v-6h1v-4h1V6h1V2h3z"/>
+      <path fill="#ffb631" d="M6 2h20v2h1v3h1v4h1v4h1v5h-5v-2h-2v-2h-2v-2H11v2H9v2H7v2H2v-5h1v-4h1V7h1V4h1z"/>
+      <path fill="#ffec85" d="M6 2h20v2H6z"/>
+      <path fill="#182338" d="M8 5h3v3h3v3h-3v3H8v-3H5V8h3zm11 4h3v3h-3zm4-4h3v3h-3z"/>
+    </symbol>
+  </svg>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#top" aria-label="荒原游民首页">
-        <img src="./studio-assets/favicon.png" width="34" height="34" alt="">
-        <span lang="en">WILD NOMADS</span>
+  <a href="#main" class="skip" data-en="Skip to content">跳到正文</a>
+  <header class="header">
+    <div class="wrap masthead">
+      <a class="brand" href="#top" lang="en">
+        <img width="36" height="36" src="./studio-assets/campfire.svg" alt="">Wild Nomads
       </a>
-      <nav class="nav" aria-label="主导航">
-        <a href="#about">关于我们</a>
-        <a href="#games">创作方向</a>
-        <a class="nav-contact" href="#contact">联系我们</a>
+      <nav id="nav" aria-label="主导航" data-label="Navigation">
+        <a href="#top" aria-current="location" data-en="Home">首页</a>
+        <a href="#games" data-en="Games">游戏作品</a>
+        <a href="#about" data-en="Studio">关于我们</a>
       </nav>
+      <div class="tools">
+        <button class="language js-only" aria-label="Switch to English" data-label="切换到中文">
+          <svg aria-hidden="true"><use href="#globe"/></svg><span data-en="中文">EN</span>
+        </button>
+        <a class="contact-link" href="#contact">
+          <svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Contact">联系我们</span>
+        </a>
+        <button class="menu js-only" aria-controls="nav" aria-expanded="false" aria-label="导航菜单" data-label="Navigation menu"><span></span></button>
+      </div>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <picture>
+        <source media="(max-width: 700px)" srcset="./studio-assets/camp-mobile.webp" width="900" height="1125">
+        <img src="./studio-assets/camp.webp" width="2172" height="724" fetchpriority="high" alt="">
+      </picture>
       <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="hero-label"><span class="pixel-spark" aria-hidden="true"></span>专做小游戏</p>
-          <h1 id="hero-title"><span>头发越少</span><span class="hero-title-accent">码越快</span><span class="hero-title-end">游戏工作室</span></h1>
-          <p class="hero-company">隶属北京荒原游民科技有限公司</p>
-          <a class="button" href="#about">认识我们</a>
-        </div>
+        <p class="kicker" lang="en"><span aria-hidden="true"></span>Indie Game Studio</p>
+        <h1 id="hero-title">
+          <span data-en="Wild Nomads">荒原游民</span>
+          <svg aria-hidden="true" class="spark"><use href="#star"/></svg>
+          <svg aria-hidden="true" class="spark small"><use href="#star"/></svg>
+        </h1>
+        <p class="tagline" data-en="A few friends making little games.">三五好友，专做小游戏。</p>
+        <a class="action explore" href="#games">
+          <svg aria-hidden="true"><use href="#play"/></svg><span data-en="Explore games">探索游戏</span>
+        </a>
+      </div>
+    </section>
 
-        <figure class="artwork">
-          <div class="artwork-frame">
-            <img src="./studio-assets/logo.webp" alt="头发越少码越快游戏工作室标志，漫画角色正在敲键盘" width="1024" height="1024" fetchpriority="high">
+    <section id="games" class="wrap library" aria-labelledby="games-title">
+      <div class="section-head">
+        <h2 id="games-title">
+          <svg aria-hidden="true"><use href="#controller"/></svg>
+          <span data-en="Our games">游戏作品</span><small lang="en" aria-hidden="true">Games</small>
+        </h2>
+        <div class="views js-only" role="group" aria-label="作品展示方式" data-label="Layout">
+          <button aria-pressed="true" data-view="grid" aria-label="网格视图" data-label="Grid view">
+            <svg aria-hidden="true" viewBox="0 0 18 18"><path fill="currentColor" d="M0 0h7v7H0zm11 0h7v7h-7zM0 11h7v7H0zm11 0h7v7h-7z"/></svg>
+          </button>
+          <button aria-pressed="false" data-view="list" aria-label="列表视图" data-label="List view">
+            <svg aria-hidden="true" viewBox="0 0 18 18"><path fill="currentColor" d="M0 1h3v3H0zm5 0h13v3H5zM0 7.5h3v3H0zm5 0h13v3H5zM0 14h3v3H0zm5 0h13v3H5z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="games" data-layout="grid">
+        <!-- Each article contains its own poster, play link and optional guide. -->
+        <article class="game">
+          <a class="poster" href="./skywing-rescue/" aria-label="试玩 Skywing Rescue" data-label="Play Skywing Rescue">
+            <img src="./studio-assets/skywing.webp" width="1280" height="720" alt="Skywing Rescue">
+          </a>
+          <div class="game-info">
+            <p class="meta" data-en="Flight action · English">飞行救援 · 英文版</p>
+            <h3 lang="en">Skywing Rescue</h3>
+            <p class="desc" data-en="Take off from the carrier, follow the smoke and bring five missing pilots home.">从航母起飞，循着浓烟找到五名失踪的飞行员，带他们回家。</p>
+            <div class="game-actions">
+              <a class="action launch" href="./skywing-rescue/"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play now">开始试玩</span></a>
+              <button class="how js-only" aria-haspopup="dialog" data-en="How to play">玩法说明</button>
+            </div>
           </div>
-          <span class="artwork-spark" aria-hidden="true"></span>
-        </figure>
+          <template>
+            <img src="./studio-assets/skywing-guide.webp" width="1024" height="640" alt="Skywing Rescue">
+            <p data-en="Desktop · Press Space to board. Once ready, press Space again to fly. Steer with WASD and boost with Shift.">电脑上按空格键登机，就绪后再按一次起飞。用 WASD 驾驶，按 Shift 加速。</p>
+            <p data-en="Mobile · Tap Board Redwing, then Fly. Steer with the on-screen joystick and follow the smoke.">手机上先点 Board Redwing 登机，再点 Fly 起飞。拖动屏幕摇杆，朝冒烟的方向飞。</p>
+          </template>
+        </article>
+
+        <article class="game">
+          <a class="poster" href="./dont-sit-next-to-me/" aria-label="试玩 Don't Sit Next to Me!" data-label="Play Don't Sit Next to Me!">
+            <img src="./studio-assets/seats.webp" width="1200" height="630" alt="Don't Sit Next to Me!">
+            <span class="poster-type" aria-hidden="true" lang="en">Don't Sit<br><em>Next to Me!</em></span>
+          </a>
+          <div class="game-info">
+            <p class="meta" data-en="Logic puzzle · English">益智解谜 · 英文版</p>
+            <h3 lang="en">Don't Sit Next to Me!</h3>
+            <p class="desc" data-en="Swap seats to keep matching monsters apart. Solve 101 puzzles and try a fresh Daily Swap each day.">给小怪兽换座，让同色的分开坐。101 道谜题，另有每日挑战。</p>
+            <div class="game-actions">
+              <a class="action launch" href="./dont-sit-next-to-me/"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play now">开始试玩</span></a>
+              <button class="how js-only" aria-haspopup="dialog" data-en="How to play">玩法说明</button>
+            </div>
+          </div>
+          <template>
+            <img src="./studio-assets/seats-guide.webp" width="1024" height="822" alt="Don't Sit Next to Me!">
+            <p data-en="Click or tap two monsters to swap them. In the first puzzle, pick the middle monster and then the one on the right.">依次点两只小怪兽就能交换座位。第一关，先点中间的紫色怪兽，再点右边的黄色怪兽。</p>
+            <p data-en="Keep monsters of the same color apart. Locked guests stay put, and the ones marked with hearts want to sit together.">相邻座位不能坐同色的小怪兽。带锁的不能移动，带爱心的要坐在一起。</p>
+          </template>
+        </article>
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-inner">
-        <div class="about-heading">
-          <h2 id="about-title">关于<br class="about-break">我们</h2>
-          <span class="about-mark" aria-hidden="true"></span>
+    <section id="about" class="studio" aria-labelledby="studio-title">
+      <div class="wrap studio-inner">
+        <div class="photo"><img src="./studio-assets/studio.webp" width="540" height="540" alt="头发越少码越快游戏工作室" loading="lazy"></div>
+        <div class="intro">
+          <h2 id="studio-title"><span data-en="Our studio">关于我们</span><small lang="en" aria-hidden="true">Studio</small></h2>
+          <p class="studio-name" data-en="Our name means “Less hair, faster code.”">头发越少码越快游戏工作室</p>
+          <p data-en="A few friends, one tiny room, and plenty of ideas.">三五好友，一间陋室。钱不多，脑洞管饱。</p>
+          <p data-en="We make little games we love to replay.">不追风口，只追好玩。游戏，边做边好。</p>
         </div>
-
-        <div class="introduction">
-          <p>三五好友，一间陋室。<br>
-            钱不多，脑洞管饱；<br>
-            人不多，梦想管够。</p>
-          <p>不追风口，只追好玩；<br>
-            不做烂游，只做良心。</p>
-          <p>今日无名，明日未必；<br>
-            今日微小，明日未必。</p>
-          <p>路远，边走边瞧；<br>
-            游戏，边做边好。</p>
+        <div class="contact" id="contact">
+          <h2><span data-en="Get in touch">联系我们</span><small lang="en" aria-hidden="true">Contact</small></h2>
+          <p data-en="For feedback, publishing or collaborations">游戏反馈、发行与合作，欢迎来信。</p>
+          <div class="email">
+            <a href="mailto:luanfang@wildnomads.cn">luanfang@wildnomads.cn</a>
+            <button class="copy js-only" aria-label="复制邮箱地址" data-label="Copy email address">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+            </button>
+            <output aria-live="polite"></output>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="games" id="games" aria-labelledby="games-title">
-      <div class="wrap games-inner">
-        <div class="games-copy">
-          <h2 id="games-title"><span>我们想做</span><span>怎样的小游戏</span></h2>
-          <p>工作室刚刚成立，首款小游戏还没有发布。我们想从简单的规则和有趣的点子出发，让你随手开一局，玩完还想换个办法再试一次。</p>
-        </div>
-        <div class="game-principles">
-          <article class="principle">
-            <span class="principle-icon control-pad" aria-hidden="true"></span>
-            <h3>一上手就能玩</h3>
-            <p>把规则放进操作里，动两下就知道怎么玩。</p>
-          </article>
-          <article class="principle">
-            <span class="principle-icon pixel-spark" aria-hidden="true"></span>
-            <h3>还想再来一局</h3>
-            <p>同一套规则，换个思路，看看还能玩出什么花样。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <h2 id="contact-title">联系我们</h2>
-        <a class="email" href="mailto:luanfang@wildnomads.cn">luanfang@wildnomads.cn</a>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
+  <footer>
+    <div class="wrap foot">
       <small>© 北京荒原游民科技有限公司</small>
-      <a href="#top">回到顶部</a>
+      <a href="#top"><span data-en="Back to top">回到顶部</span> ↑</a>
     </div>
   </footer>
+  <dialog aria-labelledby="guide-title">
+    <div class="guide-top">
+      <h2 id="guide-title" lang="en"></h2>
+      <button class="close" aria-label="关闭" data-label="Close" autofocus>×</button>
+    </div>
+    <div id="instructions"></div>
+    <a class="action launch"><svg aria-hidden="true"><use href="#play"/></svg><span data-en="Play now">开始试玩</span></a>
+  </dialog>
 </body>
 </html>
