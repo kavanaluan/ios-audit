@@ -107,6 +107,22 @@ h3 { font: 800 clamp(32px,2.8vw,48px)/1.14 Barlow, sans-serif; letter-spacing: -
 [data-layout=list] .game-info { align-self: center }
 [data-layout=list] .poster img { position: absolute }
 
+@media (min-width: 1100px) {
+  .games[data-layout=grid] { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  [data-layout=grid] .game-actions { gap: clamp(16px,1.6vw,28px) }
+}
+@media (min-width: 701px) and (max-width: 1099px) {
+  [data-layout=grid] .game:first-child:nth-last-child(3) { grid-column: 1/-1; flex-direction: row }
+  [data-layout=grid] .game:first-child:nth-last-child(3) .poster { width: 47%; flex: none; border: 0; border-right: var(--edge) }
+  [data-layout=grid] .game:first-child:nth-last-child(3) .poster img { position: absolute }
+  [data-layout=grid] .game:first-child:nth-last-child(3) .game-info { align-self: center }
+}
+
+@media (min-width: 701px) and (max-width: 980px) {
+  [data-layout=grid] .game:first-child:nth-last-child(3) .poster { align-self: center; border: var(--edge); border-radius: 8px; margin-left: 16px }
+}
+.poster[href="./one-slot-left/"] img { object-position: 34% center }
+
 /* Studio */
 .studio, footer { background: var(--ink); color: var(--paper) }
 .studio-inner { display: grid; grid-template-columns: 16% auto 33%; align-items: center; gap: 5%; padding: clamp(62px,5.4vw,100px) 0 }
