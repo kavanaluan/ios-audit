@@ -11493,7 +11493,13 @@ function handle(action,event){
  if(action==='resetPuzzle'){beginPuzzle(g.puzzle,true);return}
  if(action==='hint'){showHint();return}
  if(action==='placeHint'){followPuzzleHint(activeHint()?.target);return}
- if(action==='lang'){state.en=!state.en;warning='';if(modal==='shipMenu')modal='';save();render();return}
+ if(action==='lang'){
+   state.en=!state.en;warning='';
+   // Do not leave a previous-language message in the live status region.
+   clearTimeout(timer);$('#bubble').textContent='';
+   if(modal==='shipMenu')modal='';
+   save();render();return
+ }
  if(action==='mute'){state.mute=!state.mute;Sonar.mute(state.mute);Sonar.audio();Sonar.play('ready');save();
    if(modal)renderModal();else top();
    if(!$('#lookout').hidden)observe(true);
